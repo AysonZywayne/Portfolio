@@ -1,8 +1,120 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model PortfolioViewModel
+@{
+    ViewData["Title"] = "My Academic Portfolio";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<!-- Hero Banner -->
+<div class="portfolio-hero p-4 p-md-5 mb-5 shadow">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-4 position-relative" style="z-index: 1;">
+        <div>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <span class="stat-pill">🎓 @Model.Courses.Count Course@(Model.Courses.Count == 1 ? "" : "s")</span>
+                <span class="stat-pill">💻 @Model.Projects.Count Project@(Model.Projects.Count == 1 ? "" : "s")</span>
+                <span class="stat-pill">⚡ ASP.NET Core &amp; PostgreSQL</span>
+            </div>
+            <h1 class="display-5 fw-bold mb-2">Hi!, I'm Zywayne Ayson</h1>
+            <p class="lead text-light opacity-75 mb-0" style="max-width: 620px;">
+                My Academic Portfolio - A curated showcase of my coursework, full-stack web applications, database architectures, and live video demos.
+            </p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-controller="Course" asp-action="Index" class="btn btn-outline-light px-3 py-2 fw-semibold">
+                    Manage Courses
+                </a>
+                <a asp-controller="Projects" asp-action="Index" class="btn btn-light text-dark px-3 py-2 fw-semibold shadow-sm">
+                    Manage Projects
+                </a>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login" class="btn btn-light text-dark px-4 py-2 fw-semibold shadow-sm">
+                    🔒 Editor Login
+                </a>
+            }
+        </div>
+    </div>
+
+    <div class="hero-wave-wrapper">
+        <svg class="hero-wave-svg" viewBox="0 0 1200 40" preserveAspectRatio="none">
+            <path d="M0,20 Q150,0 300,20 T600,20 T900,20 T1200,20 L1200,40 L0,40 Z" fill="#ffffff" />
+        </svg>
+    </div>
 </div>
+
+<!-- Courses & Projects Showcase -->
+@if (!Model.Courses.Any())
+{
+    <div class="text-center py-5 bg-light rounded-4 border">
+        <h3 class="h5 text-muted mb-2">No courses added yet</h3>
+        <p class="text-muted small mb-0">Sign in as an editor to start adding your coursework and projects.</p>
+    </div>
+}
+else
+{
+    @foreach (var course in Model.Courses)
+    {
+        var courseProjects = Model.Projects.Where(p => p.CourseId == course.CourseId).ToList();
+
+        <section class="mb-5">
+            <div class="course-header-bar d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4 shadow-sm">
+                <div class="d-flex align-items-center gap-3">
+                    <span class="badge rounded-pill px-3 py-2" style="background: linear-gradient(135deg, #1d63b8, #0284c7); font-size: 0.85rem;">
+                        @course.CourseCode
+                    </span>
+                    <h2 class="h4 fw-bold mb-0 text-dark">@course.CourseTitle</h2>
+                </div>
+                <div class="text-muted small fw-medium">
+                    <span> @course.TermTaken</span>
+                    <span class="mx-2">&bull;</span>
+                    <span>@course.Units unit@(course.Units == 1 ? "" : "s")</span>
+                </div>
+            </div>
+
+            @if (!courseProjects.Any())
+            {
+                <div class="p-4 rounded-3 border border-dashed text-muted fst-italic bg-light">
+                    No projects listed for this course yet.
+                </div>
+            }
+            else
+            {
+                <div class="row g-4">
+                    @foreach (var project in courseProjects)
+                    {
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card project-card h-100">
+                                <div class="card-body p-4 d-flex flex-column">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <span class="badge rounded-pill small" style="background-color: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd;">
+                                            Project #@project.ProjectId
+                                        </span>
+                                        @if (!string.IsNullOrWhiteSpace(project.VideoUrl))
+                                        {
+                                            <span class="badge rounded-pill small video-pulse" style="background-color: #ffe4e6; color: #e11d48;">
+                                                ▶ Video Demo
+                                            </span>
+                                        }
+                                    </div>
+
+                                    <h3 class="h5 fw-bold card-title text-dark mt-1 mb-2">@project.Title</h3>
+                                    <p class="card-text text-secondary small flex-grow-1" style="line-height: 1.6;">
+                                        @project.Description
+                                    </p>
+
+                                    <div class="mt-4 pt-3 border-top d-flex justify-content-between align-items-center">
+                                        <a asp-controller="Projects" asp-action="Details" asp-route-id="@project.ProjectId" class="btn btn-gradient btn-sm px-3 py-2 rounded-pill fw-semibold w-100">
+                                            Explore Project &amp; Media &rarr;
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </section>
+    }
+}

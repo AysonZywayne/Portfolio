@@ -1,0 +1,72 @@
+﻿@model Project
+@{
+    ViewData["Title"] = "Edit a project";
+    var courses = ViewBag.Courses as List<Course> ?? new List<Course>();
+}
+
+<div class="row justify-content-center mt-4 mb-5">
+    <div class="col-md-8 col-lg-6">
+        <div class="card overflow-hidden shadow-lg" style="border: 2px solid #bae6fd; border-radius: 1.5rem;">
+            <!-- Stitch Ocean Header -->
+            <div class="p-4 text-white"
+                 style="background: linear-gradient(125deg, #071930, #164e96, #0284c7); border-bottom: 4px solid #ff5e7e;">
+                <h1 class="h3 fw-bold mb-0">Edit a project</h1>
+            </div>
+
+            <!-- Form Body -->
+            <div class="card-body p-4 bg-white">
+                <form asp-action="Edit" method="post">
+                    <input type="hidden" asp-for="ProjectId" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="CourseId" class="form-label fw-semibold" style="color: #0a2540;">Course</label>
+                        <select asp-for="CourseId" class="form-select rounded-3" style="border: 2px solid #bae6fd;">
+                            @foreach (var c in courses)
+                            {
+                                <option value="@c.CourseId">@c.CourseCode @c.CourseTitle</option>
+                            }
+                        </select>
+                        <span asp-validation-for="CourseId" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Title" class="form-label fw-semibold" style="color: #0a2540;"></label>
+                        <input asp-for="Title" class="form-control rounded-3" style="border: 2px solid #bae6fd;" />
+                        <span asp-validation-for="Title" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label fw-semibold" style="color: #0a2540;"></label>
+                        <textarea asp-for="Description" class="form-control rounded-3" style="border: 2px solid #bae6fd;" rows="3"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="VideoUrl" class="form-label fw-semibold" style="color: #0a2540;">YouTube Video URL</label>
+                        <input asp-for="VideoUrl" class="form-control rounded-3" style="border: 2px solid #bae6fd;" />
+                        <span asp-validation-for="VideoUrl" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="ImageUrlsText" class="form-label fw-semibold" style="color: #0a2540;">Image URLs (one per line)</label>
+                        <textarea asp-for="ImageUrlsText" class="form-control rounded-3" style="border: 2px solid #bae6fd;" rows="4"></textarea>
+                        <span asp-validation-for="ImageUrlsText" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <button type="submit" class="btn px-4 py-2 rounded-pill fw-semibold text-white shadow-sm"
+                                style="background: linear-gradient(135deg, #1d63b8 0%, #0ea5e9 100%); border: none;">
+                            Save
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4 py-2">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

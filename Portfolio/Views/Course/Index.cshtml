@@ -1,0 +1,56 @@
+﻿@model List<Course>
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<!-- Styled Stitch Header -->
+<div class="p-4 mb-4 rounded-4 shadow-sm d-flex flex-wrap justify-content-between align-items-center gap-3 text-white"
+     style="background: linear-gradient(125deg, #071930, #164e96, #0284c7); border: 2px solid rgba(56, 189, 248, 0.4);">
+    <div>
+        <h1 class="h2 fw-bold mb-1">Courses</h1>
+        <p class="text-light opacity-75 mb-0">@Model.Count courses in your portfolio</p>
+    </div>
+    <a asp-action="Create" class="btn px-4 py-2 rounded-pill fw-semibold text-white shadow-sm"
+       style="background: linear-gradient(135deg, #ff5e7e 0%, #f43f5e 100%); border: none;">
+        + Add a course
+    </a>
+</div>
+
+<!-- Styled Stitch Table Card -->
+<div class="bg-white rounded-4 shadow-sm overflow-hidden" style="border: 2px solid #bae6fd;">
+    <table class="table table-hover align-middle mb-0">
+        <thead style="background-color: #0a2540; color: #f0f9ff; border-bottom: 3px solid #38bdf8;">
+            <tr>
+                <th class="text-end py-3 px-3" style="width:4rem; background-color: #0a2540; color: #f0f9ff;">#</th>
+                <th class="py-3 px-3" style="background-color: #0a2540; color: #f0f9ff;">Code</th>
+                <th class="py-3 px-3" style="background-color: #0a2540; color: #f0f9ff;">Title</th>
+                <th class="text-end py-3 px-3" style="background-color: #0a2540; color: #f0f9ff;">Units</th>
+                <th class="py-3 px-3" style="background-color: #0a2540; color: #f0f9ff;">Term Taken</th>
+                <th class="text-end py-3 px-3" style="width:12rem; background-color: #0a2540; color: #f0f9ff;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var course in Model)
+            {
+                <tr style="border-color: #e0f2fe;">
+                    <td class="text-end px-3 fw-semibold text-muted">@course.CourseId</td>
+                    <td class="px-3">
+                        <span class="badge rounded-pill px-3 py-1 fw-semibold text-white"
+                              style="background: linear-gradient(135deg, #1d63b8, #0284c7);">
+                            @course.CourseCode
+                        </span>
+                    </td>
+                    <td class="px-3 fw-bold" style="color: #0a2540;">@course.CourseTitle</td>
+                    <td class="text-end px-3 fw-semibold" style="color: #0369a1;">@course.Units</td>
+                    <td class="px-3 text-secondary">@course.TermTaken</td>
+                    <td class="text-end px-3">
+                        <div class="d-inline-flex gap-1">
+                            <a asp-action="Edit" asp-route-id="@course.CourseId" class="btn btn-sm btn-outline-secondary rounded-pill px-3">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@course.CourseId" class="btn btn-sm btn-outline-danger rounded-pill px-3">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
