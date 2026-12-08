@@ -1,0 +1,64 @@
+﻿@model Course
+@{
+    ViewData["Title"] = "Add a course";
+}
+
+<div class="row justify-content-center mt-4 mb-5">
+    <div class="col-md-8 col-lg-6">
+        <div class="card overflow-hidden shadow-lg" style="border: 2px solid #bae6fd; border-radius: 1.5rem;">
+            <!-- Stitch Ocean Header -->
+            <div class="p-4 text-white"
+                 style="background: linear-gradient(125deg, #071930, #164e96, #0284c7); border-bottom: 4px solid #ff5e7e;">
+                <h1 class="h3 fw-bold mb-0">Add a course</h1>
+            </div>
+
+            <!-- Form Body -->
+            <div class="card-body p-4 bg-white">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="CourseCode" class="form-label fw-semibold" style="color: #0a2540;">Course Code</label>
+                        <input asp-for="CourseCode" class="form-control rounded-3" style="border: 2px solid #bae6fd;" placeholder="e.g., IT-DBMS" />
+                        <span asp-validation-for="CourseCode" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="CourseTitle" class="form-label fw-semibold" style="color: #0a2540;">Course Title</label>
+                        <input asp-for="CourseTitle" class="form-control rounded-3" style="border: 2px solid #bae6fd;" />
+                        <span asp-validation-for="CourseTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Units" class="form-label fw-semibold" style="color: #0a2540;"></label>
+                        <input asp-for="Units" class="form-control rounded-3" style="border: 2px solid #bae6fd;" />
+                        <span asp-validation-for="Units" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="TermTaken" class="form-label fw-semibold" style="color: #0a2540;">Term Taken</label>
+                        <select asp-for="TermTaken" class="form-select rounded-3" style="border: 2px solid #bae6fd;">
+                            <option>1st Sem 2026-2027</option>
+                            <option>2nd Sem 2025-2026</option>
+                            <option>1st Sem 2025-2026</option>
+                            <option>Short Term 2026</option>
+                        </select>
+                        <span asp-validation-for="TermTaken" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <button type="submit" class="btn px-4 py-2 rounded-pill fw-semibold text-white shadow-sm"
+                                style="background: linear-gradient(135deg, #1d63b8 0%, #0ea5e9 100%); border: none;">
+                            Save
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4 py-2">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

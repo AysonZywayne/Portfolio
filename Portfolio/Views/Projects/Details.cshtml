@@ -1,0 +1,63 @@
+﻿@model Project
+@{
+    ViewData["Title"] = Model.Title;
+
+    // GIVEN in Annex: Turn a YouTube link into the address of an embeddable player.
+    var videoId = System.Text.RegularExpressions.Regex
+        .Match(Model.VideoUrl ?? "", @"(?:v=|youtu\.be/|shorts/)([A-Za-z0-9_-]{11})")
+        .Groups[1].Value;
+}
+
+<div class="mb-3">
+    <a asp-controller="Home" asp-action="Index" class="btn btn-sm rounded-pill px-3 fw-semibold"
+       style="background-color: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd;">
+        &larr; Back to Homepage
+    </a>
+</div>
+
+<div class="card mb-4 overflow-hidden shadow-sm" style="border: 2px solid #bae6fd; border-radius: 1.25rem;">
+    <!-- Stitch Ocean Banner Header -->
+    <div class="p-4 p-md-5 text-white"
+         style="background: linear-gradient(125deg, #071930, #164e96, #0284c7); border-bottom: 4px solid #ff5e7e;">
+        <div class="d-flex justify-content-between align-items-start">
+            <div>
+                <span class="badge rounded-pill px-3 py-2 mb-2 fw-semibold"
+                      style="background: linear-gradient(135deg, #ff5e7e 0%, #f43f5e 100%); font-size: 0.85rem;">
+                    @(Model.CourseCode ?? $"Course #{Model.CourseId}")
+                </span>
+                <h1 class="mb-2 fw-bold">@Model.Title</h1>
+            </div>
+        </div>
+
+        <p class="lead text-light opacity-90 mb-0">@Model.Description</p>
+    </div>
+
+    <!-- Media Content Area -->
+    <div class="card-body p-4 p-md-5 bg-white">
+        @if (!string.IsNullOrEmpty(videoId))
+        {
+            <h4 class="mt-1 mb-3 fw-bold" style="color: #0a2540;">Project Demo Video</h4>
+            <div class="ratio ratio-16x9 mb-4 rounded-4 overflow-hidden shadow" style="max-width: 560px; border: 3px solid #bae6fd;">
+                <iframe width="560" height="315"
+                        src="@("https://www.youtube.com" + "/embed/" + videoId)"
+                        title="Project demo"
+                        allowfullscreen></iframe>
+            </div>
+        }
+
+        @if (Model.Images.Any())
+        {
+            <h4 class="mt-4 mb-3 fw-bold" style="color: #0a2540;">Project Screenshots</h4>
+            <div class="row g-3">
+                @foreach (var img in Model.Images)
+                {
+                    <div class="col-md-4">
+                        <div class="rounded-4 overflow-hidden shadow-sm" style="border: 2px solid #bae6fd;">
+                            <img src="@img.ImageUrl" alt="@Model.Title screenshot" class="img-fluid w-100" />
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
